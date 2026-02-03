@@ -222,9 +222,23 @@ function updateSummary() {
     items = activeData.ddd;
   }
 
-  const total = items.reduce((acc, row) => acc + (row[metric] || 0), 0);
   const summary = document.getElementById('summary');
-  summary.innerHTML = `Total (${metricLabels[metric]}): <strong>${formatValue(metric, total)}</strong>`;
+
+  // Para taxa de atraso e médias, calcular corretamente em vez de somar
+  if (metric === 'taxa_atraso') {
+    const totalClientes = items.reduce((acc, row) => acc + (row.clientes || 0), 0);
+    const totalEmAtraso = items.reduce((acc, row) => acc + (row.clientes_em_atraso || 0), 0);
+    const taxaReal = totalClientes > 0 ? totalEmAtraso / totalClientes : 0;
+    summary.innerHTML = `Taxa de Atraso: <strong>${formatValue(metric, taxaReal)}</strong> (${totalEmAtraso} de ${totalClientes} clientes)`;
+  } else if (metric === 'days_overdue_avg') {
+    const totalClientes = items.reduce((acc, row) => acc + (row.clientes || 0), 0);
+    const somaMediaPonderada = items.reduce((acc, row) => acc + (row[metric] || 0) * (row.clientes || 0), 0);
+    const mediaReal = totalClientes > 0 ? somaMediaPonderada / totalClientes : 0;
+    summary.innerHTML = `${metricLabels[metric]}: <strong>${formatValue(metric, mediaReal)}</strong>`;
+  } else {
+    const total = items.reduce((acc, row) => acc + (row[metric] || 0), 0);
+    summary.innerHTML = `Total (${metricLabels[metric]}): <strong>${formatValue(metric, total)}</strong>`;
+  }
 }
 
 function updateTable() {
