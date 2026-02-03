@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapa Clientes</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="title">
+        <h1>Mapa de Clientes</h1>
+        <p>UF, Regiao e DDD (aproximado)</p>
+      </div>
+      <div class="controls">
+        <label>
+          Visao
+          <select id="viewSelect">
+            <option value="uf">UF</option>
+            <option value="regiao">Regiao</option>
+            <option value="ddd">DDD</option>
+          </select>
+        </label>
+        <label>
+          Source
+          <select id="sourceSelect">
+            <option value="all">Todos</option>
+          </select>
+        </label>
+        <label>
+          Metrica
+          <select id="metricSelect">
+            <option value="clientes">Clientes</option>
+            <option value="limite_total">Limite Total</option>
+            <option value="limite_disponivel_total">Limite Disponivel</option>
+            <option value="recebiveis_total">Recebiveis</option>
+            <option value="clientes_em_atraso">Clientes em Atraso</option>
+            <option value="taxa_atraso">Taxa de Atraso</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div id="map"></div>
+      <aside class="panel">
+        <div class="panel-card">
+          <h2>Resumo</h2>
+          <div id="summary"></div>
+        </div>
+        <div class="panel-card">
+          <h2>Top 10</h2>
+          <table id="table" class="table"></table>
+        </div>
+        <div class="panel-card note">
+          <strong>Nota:</strong>
+          <p>DDD e um proxy de localizacao. Use para analise regional.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="geo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
